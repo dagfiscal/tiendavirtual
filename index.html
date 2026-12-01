@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Instrumentos, audio y accesorios para encontrar tu próximo sonido."
+    />
+    <title>Ritmo — música para todos los días</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="auth.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <p>Envío gratis en compras superiores a $150 <span>·</span> 30 días para cambios</p>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Ritmo, inicio">
+        <span class="brand-mark" aria-hidden="true">r.</span>
+        <span>ritmo</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#productos">Tienda</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#historia">Nuestra historia</a>
+        <a href="#ayuda">Ayuda</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box">
+          <span class="visually-hidden">Buscar productos</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+          <input id="search-input" type="search" placeholder="Buscar..." autocomplete="off" />
+        </label>
+        <a class="auth-button" id="auth-open" href="login.html">Ingresar</a>
+        <div class="session-actions" id="session-actions" hidden>
+          <span id="session-name"></span>
+          <button class="auth-button" id="orders-open" type="button">Mis compras</button>
+          <button class="auth-button" id="logout" type="button">Salir</button>
+        </div>
+        <button class="cart-button" id="cart-open" type="button" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"></path>
+            <circle cx="9.5" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+          </svg>
+          <span class="cart-label">Carrito</span>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Tu sonido empieza aquí</p>
+          <h1 id="hero-title">Encuentra el<br />ritmo <span>que eres.</span></h1>
+          <p class="hero-description">
+            Instrumentos y equipo para crear, practicar y compartir eso que llevas dentro.
+          </p>
+          <a class="button button-dark" href="#productos">
+            Explorar tienda
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10h12M10 4l6 6-6 6"></path>
+            </svg>
+          </a>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span>J</span><span>M</span><span>A</span><span>+</span>
+            </div>
+            <p><strong>4.9/5</strong> de músicos como tú</p>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Guitarrista tocando en un estudio" role="img">
+          <div class="hero-image"></div>
+          <div class="hero-note note-one" aria-hidden="true">♪</div>
+          <div class="hero-note note-two" aria-hidden="true">♫</div>
+          <div class="hero-sticker">
+            <span>BUEN<br />SONIDO</span>
+            <span class="sticker-star" aria-hidden="true">✳</span>
+          </div>
+          <div class="hero-caption"><span></span> Hecho para sonar</div>
+        </div>
+        <div class="hero-bottom-line" aria-hidden="true"></div>
+      </section>
+
+      <section class="category-section section-wrap" id="categorias">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">¿Qué te mueve?</p>
+            <h2>Explora por categoría</h2>
+          </div>
+          <a class="text-link" href="#productos">Ver todo <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="category-list" id="category-list" aria-label="Filtrar por categoría">
+          <button class="category-card category-all is-active" data-category="Todos" type="button">
+            <span class="category-icon">✳</span><span>Todo</span>
+          </button>
+          <button class="category-card category-strings" data-category="Cuerdas" type="button">
+            <span class="category-icon">♬</span><span>Cuerdas</span>
+          </button>
+          <button class="category-card category-audio" data-category="Audio" type="button">
+            <span class="category-icon">◖</span><span>Audio</span>
+          </button>
+          <button class="category-card category-keys" data-category="Teclados" type="button">
+            <span class="category-icon">▥</span><span>Teclados</span>
+          </button>
+          <button class="category-card category-drums" data-category="Percusión" type="button">
+            <span class="category-icon">◉</span><span>Percusión</span>
+          </button>
+          <button class="category-card category-accessories" data-category="Accesorios" type="button">
+            <span class="category-icon">✳</span><span>Accesorios</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="products-section section-wrap" id="productos">
+        <div class="section-heading products-heading">
+          <div>
+            <p class="eyebrow">Una buena elección</p>
+            <h2>Favoritos de la casa</h2>
+          </div>
+          <label class="sort-control">
+            <span>Ordenar:</span>
+            <select id="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="name">Nombre</option>
+            </select>
+          </label>
+        </div>
+        <div class="active-filter-row">
+          <p id="results-count" aria-live="polite"></p>
+          <button class="clear-filter" id="clear-filter" type="button" hidden>Limpiar filtros</button>
+        </div>
+        <div class="catalog-filters" aria-label="Filtros de productos">
+          <label class="price-filter">
+            <span>Precio</span>
+            <span class="price-inputs">
+              <span><span class="visually-hidden">Precio mínimo</span><input id="min-price" type="number" min="0" placeholder="Mín." /></span>
+              <span aria-hidden="true">–</span>
+              <span><span class="visually-hidden">Precio máximo</span><input id="max-price" type="number" min="0" placeholder="Máx." /></span>
+            </span>
+          </label>
+          <label class="check-filter"><input id="in-stock-filter" type="checkbox" /> Solo disponibles</label>
+          <label class="check-filter"><input id="new-filter" type="checkbox" /> Novedades</label>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <p class="catalog-error" id="catalog-error" role="alert" hidden></p>
+        <p class="empty-state" id="empty-state" hidden>No encontramos productos. Prueba otra búsqueda.</p>
+      </section>
+
+      <section class="story-section section-wrap" id="historia">
+        <div class="story-image" role="img" aria-label="Detalle de una guitarra eléctrica"></div>
+        <div class="story-copy">
+          <p class="eyebrow">Más que una tienda</p>
+          <h2>El mundo suena mejor cuando lo haces a tu manera.</h2>
+          <p>
+            Somos músicos, curiosos y coleccionistas. Elegimos cada pieza pensando en
+            las historias que va a ayudar a crear.
+          </p>
+          <a class="text-link" href="#productos">Conoce nuestros favoritos <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="story-decoration" aria-hidden="true">♪</span>
+      </section>
+
+      <section class="help-section section-wrap" id="ayuda">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Compra con confianza</p>
+            <h2>Estamos para ayudarte</h2>
+          </div>
+        </div>
+        <div class="help-grid">
+          <article class="help-card">
+            <span aria-hidden="true">↗</span>
+            <h3>Envíos</h3>
+            <p>Envío gratis desde $150. El plazo estimado y el costo se muestran antes de confirmar el pedido.</p>
+          </article>
+          <article class="help-card">
+            <span aria-hidden="true">↺</span>
+            <h3>Cambios y devoluciones</h3>
+            <p>Tienes 30 días para solicitar un cambio. Conserva el producto y su empaque en buen estado.</p>
+          </article>
+          <article class="help-card">
+            <span aria-hidden="true">✉</span>
+            <h3>Contacto</h3>
+            <p>¿Tienes dudas sobre un instrumento? Escríbenos y te ayudamos a elegir.</p>
+            <a class="text-link" href="mailto:hola@ritmo.example">hola@ritmo.example</a>
+          </article>
+        </div>
+        <div class="faq-list">
+          <h3>Preguntas frecuentes</h3>
+          <details>
+            <summary>¿Cómo sé si un producto está disponible?</summary>
+            <p>La ficha muestra las unidades disponibles. No podrás añadir al carrito más unidades que las indicadas.</p>
+          </details>
+          <details>
+            <summary>¿Qué métodos de pago puedo elegir?</summary>
+            <p>En esta demostración puedes seleccionar tarjeta, transferencia o pago al recibir. El pago es simulado y no se procesan datos bancarios.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cambiar los datos del pedido?</summary>
+            <p>Revisa el resumen y los datos de entrega antes de confirmar. Esta tienda de muestra no envía pedidos reales.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="#" aria-label="Ritmo, inicio">
+          <span class="brand-mark" aria-hidden="true">r.</span><span>ritmo</span>
+        </a>
+        <p>Para los sonidos que todavía no existen.</p>
+        <span class="copyright">© 2025 Ritmo. Hecho para sonar.</span>
+      </div>
+      <div class="footer-payment">
+        <span>Pago simulado y seguro</span>
+        <div aria-label="Métodos disponibles en la demostración">Tarjeta <span>·</span> Transferencia <span>·</span> Al recibir</div>
+      </div>
+    </footer>
+
+    <div class="overlay" id="cart-overlay" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true" inert>
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Tu selección</p>
+          <h2 id="cart-title">Tu carrito <span id="drawer-count">(0)</span></h2>
+        </div>
+        <button class="icon-button" id="cart-close" type="button" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty">
+        <span aria-hidden="true">♫</span>
+        <p>Tu carrito está esperando su primer acorde.</p>
+        <button class="button button-dark" id="continue-shopping" type="button">Seguir explorando</button>
+      </div>
+      <div class="cart-footer" id="cart-footer">
+        <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">$0</strong></div>
+        <div class="subtotal-row shipping-row"><span>Envío estimado</span><strong id="cart-shipping">$0</strong></div>
+        <div class="subtotal-row total-row"><span>Total estimado</span><strong id="cart-total">$0</strong></div>
+        <p>El envío es gratis en compras superiores a $150.</p>
+        <button class="button button-dark checkout-button" id="checkout-button" type="button">
+          Continuar compra <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </aside>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Cerrar detalles">×</button>
+      <div id="product-detail-content"></div>
+    </dialog>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="checkout-header">
+        <div>
+          <p class="eyebrow">Último paso</p>
+          <h2 id="checkout-title">Datos de compra</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Cerrar compra">×</button>
+      </div>
+      <form id="checkout-form">
+        <fieldset>
+          <legend>Datos del cliente</legend>
+          <div class="form-grid">
+            <label>Nombre completo<input name="name" autocomplete="name" required /></label>
+            <label>Correo electrónico<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Teléfono<input name="phone" type="tel" autocomplete="tel" required /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Entrega</legend>
+          <div class="form-grid">
+            <label class="form-wide">Dirección<input name="address" autocomplete="street-address" required /></label>
+            <label>Ciudad<input name="city" autocomplete="address-level2" required /></label>
+            <label>Código postal<input name="postal" autocomplete="postal-code" required /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Método de pago (demostración)</legend>
+          <label class="payment-option"><input type="radio" name="payment" value="Tarjeta" required /> Tarjeta <span>No se solicitarán datos bancarios</span></label>
+          <label class="payment-option"><input type="radio" name="payment" value="Transferencia" /> Transferencia bancaria</label>
+          <label class="payment-option"><input type="radio" name="payment" value="Pago al recibir" /> Pago al recibir</label>
+        </fieldset>
+        <div class="order-summary">
+          <h3>Resumen del pedido</h3>
+          <div id="checkout-summary"></div>
+          <div class="subtotal-row"><span>Subtotal</span><strong id="checkout-subtotal"></strong></div>
+          <div class="subtotal-row"><span>Envío</span><strong id="checkout-shipping"></strong></div>
+          <div class="subtotal-row total-row"><span>Total</span><strong id="checkout-total"></strong></div>
+        </div>
+        <p class="demo-notice">Esta es una tienda de demostración. No se realizará ningún cobro ni envío real; el pedido se guarda solo en este navegador.</p>
+        <button class="button button-dark checkout-submit" type="submit">Confirmar pedido de prueba</button>
+      </form>
+    </dialog>
+
+    <dialog class="orders-dialog" id="orders-dialog" aria-labelledby="orders-title">
+      <div class="checkout-header">
+        <div>
+          <p class="eyebrow" id="orders-eyebrow">Historial de compras</p>
+          <h2 id="orders-title">Mis compras</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Cerrar compras">×</button>
+      </div>
+      <p class="orders-notice" id="orders-notice"></p>
+      <div class="orders-list" id="orders-list"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
